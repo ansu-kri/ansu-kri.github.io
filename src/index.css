@@ -2,17 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --navy: #09111f;
+  --navy-soft: #0d1728;
+  --surface: #111d31;
+  --surface-light: #18253a;
+  --text: #f5f7ff;
+  --muted: #aab6cb;
+  --blue: #8b9afa;
+  --blue-bright: #7188ff;
+  --border: rgba(164, 178, 210, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  min-width: 320px;
+  background: var(--navy);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(139, 154, 250, 0.55);
+  outline-offset: 3px;
 }

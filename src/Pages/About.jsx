@@ -1,29 +1,45 @@
-import { Box, Image, Text } from "@chakra-ui/react";
+import { Box, Text } from "@chakra-ui/react";
 
 
 function About() {
-    return <Box id="About" bg="linear-gradient(180deg, rgba(28,14,50,1) 45%, rgba(28,14,50,1) 99%)" color="#ffffff" p="51px 0px" mt="-2px" >
-        <Box w="89%" m="auto" display={["inline", "inline", "flex"]} justifyContent="space-between" alignItems="center">
-            <Image w={["60%", "50%", "40%"]} m="auto" mt={["0px", "30px", "auto"]} src="https://cdn.dribbble.com/users/1292677/screenshots/6139167/media/fcf7fd0c619bb87706533079240915f3.gif" alt="img" />
-            <Box w={["90%", "80%", "46%"]} m="auto">
-                <Text textAlign="center" fontWeight="400" mt="7px" fontSize={["3xl", "4xl", "5xl"]}>About Me</Text>
-                <Text fontFamily="inherit" textAlign="justify" mt="10px" fontSize={["15px", "15px", "17px"]}>
-                    ISoftware Engineer with 3+ years of experience building scalable and responsive web applications using React.js, Next.js, and JavaScript (ES6+). Skilled in developing reusable UI components, managing complex state with Redux Toolkit, integrating REST APIs, and optimizing frontend performance for smooth user experiences.
+  const highlights = [
+    ["Component Architecture", "Reusable, maintainable React component systems"],
+    ["State Management", "Redux Toolkit and RTK Query for predictable data flows"],
+    ["API Integration", "REST API integration across responsive application flows"],
+    ["Full-Stack Delivery", "Node.js, Express.js, MongoDB and authentication"],
+  ];
 
-                    Experienced in modern UI development with Tailwind CSS and component-driven architecture. I also have working knowledge of Node.js, Express.js, and MongoDB, enabling effective collaboration on full-stack applications.
-
-                    Recently built a Multi-Tenant SaaS Invoice & Billing Platform with authentication, role-based access control, and payment integration. I’m passionate about building user-centric, product-driven applications and continuously improving engineering practices.
-                    <br></br>
-                    Tech Stack:
-                    React.js | Next.js | JavaScript | TypeScript
-                    Node.js | Express.js | MongoDB
-                    Redux Toolkit | Tailwind CSS
-
-                </Text>
-            </Box>
-
+  return (
+    <Box id="About" className="section-shell about-section">
+      <Box className="section-container about-grid">
+        <Box className="about-copy">
+          <Text className="eyebrow">About Me</Text>
+          <Text as="h2" className="section-title">Building thoughtful, scalable digital products</Text>
+          <Text className="about-paragraph">
+            Software developer with 3.5+ years of experience building responsive web applications using
+            React.js, Next.js and JavaScript. I focus on reusable component architecture, clear state
+            management and reliable integration with backend APIs.
+          </Text>
+          <Text className="about-paragraph">
+            My recent work includes a multi-tenant SaaS invoice and billing platform with authentication,
+            role-based access control and payment workflows. I enjoy turning complex product requirements
+            into accessible, maintainable interfaces.
+          </Text>
         </Box>
+        <Box className="about-highlights">
+          {highlights.map(([title, text], index) => (
+            <Box className="highlight-card" key={title}>
+              <Text className="highlight-number">0{index + 1}</Text>
+              <Box>
+                <Text className="highlight-title">{title}</Text>
+                <Text className="highlight-text">{text}</Text>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
     </Box>
+  );
 }
 
 export default About;
