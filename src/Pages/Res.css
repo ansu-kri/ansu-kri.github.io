@@ -83,8 +83,11 @@
   background: rgba(139,154,250,.08);
 }
 
-.nav-menu-button,
 .nav-mobile-menu {
+  display: none !important;
+}
+
+.nav-menu-button {
   display: none !important;
 }
 
@@ -108,13 +111,45 @@
 
   .nav-menu-button {
     display: grid !important;
-    width: 42px;
-    height: 42px;
-    color: #fff;
-    background: var(--surface) !important;
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+    flex: none;
+    padding: 0;
+    border: 1px solid rgba(164, 178, 210, 0.3) !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    background: rgba(17, 29, 49, 0.96) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-menu-button svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-menu-button:hover {
+    border-color: var(--blue) !important;
+    color: #fff !important;
+    background: rgba(139, 154, 250, 0.16) !important;
+  }
+
+  .nav-menu-button:active {
+    transform: scale(0.96);
+  }
+
+  .nav-menu-button:focus-visible {
+    outline: 3px solid rgba(139, 154, 250, 0.7);
+    outline-offset: 3px;
   }
 
   .nav-mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     display: grid !important;
     gap: 4px;
     width: calc(100% - 32px);
@@ -136,5 +171,10 @@
   .nav-mobile-menu a:hover {
     color: #fff;
     background: rgba(139,154,250,.08);
+  }
+
+  .nav-mobile-menu a:focus-visible {
+    color: #fff;
+    background: rgba(139,154,250,.12);
   }
 }

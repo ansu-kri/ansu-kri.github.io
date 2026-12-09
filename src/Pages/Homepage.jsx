@@ -14,6 +14,7 @@ import "../Pages/Page.css";
 
 function Homepage() {
   const [showTop, setShowTop] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setShowTop(window.scrollY > 600);
@@ -53,7 +54,18 @@ function Homepage() {
           </Box>
           <Box className="hero-visual">
             <Box className="hero-image-frame">
-              <Image  src="https://media.licdn.com/dms/image/v2/D5603AQHhbp1753UVQw/profile-displayphoto-shrink_400_400/B56ZboNDbyGgAk-/0/1747652459272?e=1776902400&v=beta&t=h2CgkfWoTi6uZPukD1KGJusoNxaK0tE3q7tuN-nXte0" alt="Ansu Kumari, full-stack developer" className="hero-image" />
+              {imageFailed ? (
+                <Box className="hero-image-fallback" role="img" aria-label="Profile photo unavailable">
+                  AK
+                </Box>
+              ) : (
+                <Image
+                  src={`${process.env.PUBLIC_URL}/profile.jpg`}
+                  alt="Ansu Kumari, full-stack developer"
+                  className="hero-image"
+                  onError={() => setImageFailed(true)}
+                />
+              )}
             </Box>
           </Box>
         </Box>

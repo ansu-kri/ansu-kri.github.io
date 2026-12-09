@@ -1,5 +1,5 @@
 import { Box, IconButton } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import "./Res.css";
 
@@ -16,6 +16,7 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("Home");
+  const navRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -39,8 +40,36 @@ function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") closeMenu();
+    };
+    const handleOutsideClick = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) closeMenu();
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 820) closeMenu();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("click", handleOutsideClick);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("click", handleOutsideClick);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen]);
+
   return (
-    <Box as="nav" className={`site-navbar ${scrolled ? "navbar-scrolled" : ""}`} aria-label="Main navigation">
+    <Box ref={navRef} as="nav" className={`site-navbar ${scrolled ? "navbar-scrolled" : ""}`} aria-label="Main navigation">
       <Box className="nav-inner">
         <a className="nav-brand" href="#Home" aria-label="Ansu Kumari, home" onClick={closeMenu}>
           <span>AK</span>
@@ -62,18 +91,20 @@ function Navbar() {
         </a>
         <IconButton
           className="nav-menu-button"
+          type="button"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           icon={menuOpen ? <FiX /> : <FiMenu />}
           onClick={() => setMenuOpen((open) => !open)}
         />
       </Box>
       {menuOpen && (
-        <Box className="nav-mobile-menu">
+        <Box id="mobile-navigation" className="nav-mobile-menu">
           {navItems.map(([label, id]) => (
-            <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>
+            <a key={id} href={`#${id}`} onClick={() => { setActive(id); closeMenu(); }}>{label}</a>
           ))}
-          <a href="https://drive.google.com/file/d/11fELNb76q4UlMSlzr2fEBUtYGeo3wW7V/view" target="_blank" rel="noreferrer">Resume</a>
+          <a href="https://drive.google.com/file/d/11fELNb76q4UlMSlzr2fEBUtYGeo3wW7V/view" target="_blank" rel="noreferrer" onClick={closeMenu}>Resume</a>
         </Box>
       )}
     </Box>
