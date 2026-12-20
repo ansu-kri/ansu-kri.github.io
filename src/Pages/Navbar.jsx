@@ -1,15 +1,16 @@
 import { Box, IconButton } from "@chakra-ui/react";
 import { useEffect, useRef, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import "./Res.css";
 
 const navItems = [
-  ["Home", "Home"],
-  ["About", "About"],
-  ["Skills", "Skills"],
-  ["Experience", "Experience"],
-  ["Projects", "Project"],
-  ["Contact", "Contact"],
+  ["Home", "/", "Home"],
+  ["About", "/about", "About"],
+  ["Skills", "/skills", "Skills"],
+  ["Experience", "/experience", "Experience"],
+  ["Projects", "/projects", "Project"],
+  ["Contact", "/contact", "Contact"],
 ];
 
 function Navbar() {
@@ -26,7 +27,7 @@ function Navbar() {
 
   useEffect(() => {
     const sections = navItems
-      .map(([, id]) => document.getElementById(id))
+      .map(([, , id]) => document.getElementById(id))
       .filter(Boolean);
     if (!("IntersectionObserver" in window)) return undefined;
     const observer = new IntersectionObserver((entries) => {
@@ -71,22 +72,22 @@ function Navbar() {
   return (
     <Box ref={navRef} as="nav" className={`site-navbar ${scrolled ? "navbar-scrolled" : ""}`} aria-label="Main navigation">
       <Box className="nav-inner">
-        <a className="nav-brand" href="#Home" aria-label="Ansu Kumari, home" onClick={closeMenu}>
+        <Link className="nav-brand" to="/" aria-label="Ansu Kumari, home" onClick={closeMenu}>
           <span>AK</span>
-        </a>
+        </Link>
         <Box className="nav-links">
-          {navItems.map(([label, id]) => (
-            <a
-              key={id}
-              href={`#${id}`}
+          {navItems.map(([label, path, id]) => (
+            <Link
+              key={path}
+              to={path}
               className={active === id ? "nav-link active" : "nav-link"}
-              onClick={() => setActive(id)}
+              onClick={() => { setActive(id); closeMenu(); }}
             >
               {label}
-            </a>
+            </Link>
           ))}
         </Box>
-        <a className="nav-resume" href="https://drive.google.com/file/d/11fELNb76q4UlMSlzr2fEBUtYGeo3wW7V/view" target="_blank" rel="noreferrer">
+        <a className="nav-resume" href="https://drive.google.com/file/d/1iQDQ1Dyqdb1lnIUnGZc98-Zrtr5KRRZK/view" target="_blank" rel="noreferrer">
           Resume
         </a>
         <IconButton
@@ -101,8 +102,8 @@ function Navbar() {
       </Box>
       {menuOpen && (
         <Box id="mobile-navigation" className="nav-mobile-menu">
-          {navItems.map(([label, id]) => (
-            <a key={id} href={`#${id}`} onClick={() => { setActive(id); closeMenu(); }}>{label}</a>
+          {navItems.map(([label, path, id]) => (
+            <Link key={path} to={path} onClick={() => { setActive(id); closeMenu(); }}>{label}</Link>
           ))}
           <a href="https://drive.google.com/file/d/11fELNb76q4UlMSlzr2fEBUtYGeo3wW7V/view" target="_blank" rel="noreferrer" onClick={closeMenu}>Resume</a>
         </Box>

@@ -25,7 +25,7 @@ function Experience() {
         </Box>
         <Box className="experience-layout">
           <Box className="experience-summary">
-            <Text className="experience-years">3.5+</Text>
+            <Text className="experience-years">4+</Text>
             <Text className="experience-years-label">years of software development experience</Text>
             <Text className="experience-copy">
               My focus is frontend and full-stack web development, from accessible

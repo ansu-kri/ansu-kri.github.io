@@ -44,7 +44,8 @@ function Homepage() {
             </Text>
             <Box className="hero-actions">
               <Button as="a" href="#Project" className="primary-button">View My Projects</Button>
-              <Button as="a" href="https://drive.google.com/uc?export=download&id=11fELNb76q4UlMSlzr2fEBUtYGeo3wW7V" target="_blank" rel="noreferrer" leftIcon={<DownloadIcon />} className="secondary-button">Download Resume</Button>
+              <Button as="a" href="https://drive.google.com/uc?export=download&id=1iQDQ1Dyqdb1lnIUnGZc98-Zrtr5KRRZK" 
+              target="_blank" rel="noreferrer" leftIcon={<DownloadIcon />} className="secondary-button">Download Resume</Button>
               <Button as="a" href="#Contact" className="text-button">Contact Me</Button>
             </Box>
             <Box className="hero-socials">

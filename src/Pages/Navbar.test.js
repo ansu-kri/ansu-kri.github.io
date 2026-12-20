@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import Navbar from "./Navbar";
 
 jest.mock("@chakra-ui/react", () => {
@@ -13,7 +14,11 @@ jest.mock("@chakra-ui/react", () => {
 });
 
 test("mobile navigation opens, closes, and restores page scrolling", () => {
-  render(<Navbar />);
+  render(
+    <MemoryRouter>
+      <Navbar />
+    </MemoryRouter>
+  );
 
   fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
   expect(screen.getByRole("button", { name: "Close navigation" })).toHaveAttribute(
@@ -24,7 +29,7 @@ test("mobile navigation opens, closes, and restores page scrolling", () => {
 
   const menu = document.getElementById("mobile-navigation");
   const aboutLink = within(menu).getByRole("link", { name: "About" });
-  expect(aboutLink).toHaveAttribute("href", "#About");
+  expect(aboutLink).toHaveAttribute("href", "/about");
   fireEvent.click(aboutLink);
   expect(screen.getByRole("button", { name: "Open navigation" })).toHaveAttribute(
     "aria-expanded",
@@ -34,7 +39,11 @@ test("mobile navigation opens, closes, and restores page scrolling", () => {
 });
 
 test("mobile navigation closes on Escape and outside click", () => {
-  render(<Navbar />);
+  render(
+    <MemoryRouter>
+      <Navbar />
+    </MemoryRouter>
+  );
 
   fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
   fireEvent.keyDown(document, { key: "Escape" });
