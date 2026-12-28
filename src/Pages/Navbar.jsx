@@ -87,7 +87,7 @@ function Navbar() {
             </Link>
           ))}
         </Box>
-        <a className="nav-resume" href="https://drive.google.com/file/d/1iQDQ1Dyqdb1lnIUnGZc98-Zrtr5KRRZK/view" target="_blank" rel="noreferrer">
+        <a className="nav-resume" href="https://drive.google.com/file/d/1KbLNHVAAM34uOnLv6rWjCc1bcoKSPhFb/view" target="_blank" rel="noreferrer">
           Resume
         </a>
         <IconButton

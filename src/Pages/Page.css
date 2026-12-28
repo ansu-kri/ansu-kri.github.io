@@ -62,6 +62,7 @@
 
 .hero-name {
   margin: 8px 0 12px;
+  color: #dfe4f2;
   font-size: clamp(52px, 8vw, 82px);
   line-height: .98;
   letter-spacing: -.055em;

@@ -16,7 +16,7 @@ function About() {
           <Text className="eyebrow">About Me</Text>
           <Text as="h2" className="section-title">Building thoughtful, scalable digital products</Text>
           <Text className="about-paragraph">
-            Software developer with 3.5+ years of experience building responsive web applications using
+            Software developer with 4 years of experience building responsive web applications using
             React.js, Next.js and JavaScript. I focus on reusable component architecture, clear state
             management and reliable integration with backend APIs.
           </Text>
